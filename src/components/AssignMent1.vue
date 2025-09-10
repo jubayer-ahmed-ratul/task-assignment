@@ -4,19 +4,10 @@
     <div class="flex">
       <a class="btn btn-ghost text-2xl text-white">HelloZed</a>
     </div>
-    <div class="flex-none">
-      <button class="btn btn-square btn-ghost">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="inline-block h-5 w-5 stroke-current">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
-            d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z">
-          </path>
-        </svg>
-      </button>
-    </div>
   </div>
 
   <!-- Main Section: Clock + Todo -->
-  <section class="mt-5 flex justify-center gap-10 px-4 items-stretch">
+  <section class="mt-5 flex flex-col md:flex-row justify-center gap-10 px-4 items-stretch">
 
     <!-- Clock Section -->
     <div class="grid grid-cols-2 gap-4 h-full w-auto">
@@ -69,7 +60,7 @@
               <div class="font-semibold" :class="{ 'line-through text-gray-400': task.completed }">{{ task.title }}</div>
               <div class="flex gap-2">
                 <button @click="toggleDropdown(task.id)" class="px-2 py-1 bg-gray-200 rounded hover:bg-gray-300 focus:outline-none">▼</button>
-                <button @click="deleteTask(task.id)" class="px-2 py-1 bg-red-600 text-white rounded hover:bg-red-700">Delete</button>
+                <button class="px-2 py-1 bg-red-600 text-white rounded hover:bg-red-700">Delete</button>
               </div>
             </div>
             <div class="px-4 py-3" :class="{ hidden: !task.show }" v-html="task.description"></div>
@@ -89,14 +80,19 @@ export default {
       showModal: false,
       newTaskTitle: "",
       newTaskDesc: "",
-      tasks: []
+      tasks: [
+        { id: 1, title: "Grocery Shopping", description: "Plan groceries and check discounts.<br>Include fresh fruits, vegetables, dairy.", show: false, completed: false },
+        { id: 2, title: "Workout Session", description: "Complete 45-minute cardio and strength training.<br>Track progress.", show: false, completed: false },
+        { id: 3, title: "Read Book", description: "Finish next two chapters.<br>Take notes on key ideas.", show: false, completed: false },
+        { id: 4, title: "Project Report", description: "Draft report summary.<br>Review formatting and proofread.", show: false, completed: false },
+        { id: 5, title: "Call Family", description: "Catch up over phone.<br>Discuss plans and share updates.", show: false, completed: false },
+      ]
     };
   },
   methods: {
     toggleDropdown(id) {
       const task = this.tasks.find(t => t.id === id);
       if (task) task.show = !task.show;
-      this.saveTasks();
     },
     addTask() {
       if (!this.newTaskTitle.trim()) return alert("Task Name cannot be empty!");
@@ -110,39 +106,13 @@ export default {
       this.newTaskTitle = "";
       this.newTaskDesc = "";
       this.showModal = false;
-      this.saveTasks();
-    },
-    deleteTask(id) {
-      this.tasks = this.tasks.filter(t => t.id !== id);
-      this.saveTasks();
     },
     reorderTasks() {
       // Move completed tasks to the end
       this.tasks.sort((a, b) => a.completed - b.completed);
-      this.saveTasks();
-    },
-    saveTasks() {
-      localStorage.setItem("tasks", JSON.stringify(this.tasks));
-    },
-    loadTasks() {
-      const saved = localStorage.getItem("tasks");
-      if (saved) {
-        this.tasks = JSON.parse(saved);
-      } else {
-        // Default tasks if localStorage empty
-        this.tasks = [
-          { id: 1, title: "Grocery Shopping", description: "Plan groceries and check discounts.<br>Include fresh fruits, vegetables, dairy.", show: false, completed: false },
-          { id: 2, title: "Workout Session", description: "Complete 45-minute cardio and strength training.<br>Track progress.", show: false, completed: false },
-          { id: 3, title: "Read Book", description: "Finish next two chapters.<br>Take notes on key ideas.", show: false, completed: false },
-          { id: 4, title: "Project Report", description: "Draft report summary.<br>Review formatting and proofread.", show: false, completed: false },
-          { id: 5, title: "Call Family", description: "Catch up over phone.<br>Discuss plans and share updates.", show: false, completed: false },
-        ];
-      }
     }
   },
   mounted() {
-    this.loadTasks();
-
     // Simple client-side clocks
     const timezones = {
       dhaka: "Asia/Dhaka",
