@@ -1,15 +1,17 @@
 <template>
-  <img alt="Vue logo" src="./assets/logo.png">
-  <HelloWorld msg="Welcome to Your Vue.js App"/>
+ 
+  <AssignMent1 />
 </template>
 
 <script>
-import HelloWorld from './components/HelloWorld.vue'
+import AssignMent1 from './components/AssignMent1.vue';
+
 
 export default {
   name: 'App',
   components: {
-    HelloWorld
+   
+    AssignMent1
   }
 }
 </script>

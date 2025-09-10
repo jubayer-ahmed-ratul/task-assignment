@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo & Clock</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- DaisyUI for modal & buttons -->
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+</head>
+<body class="bg-gray-100">
+
+  <!-- Header -->
+  <div class="navbar bg-green-700 shadow-sm px-4">
+    <div class="flex">
+      <a class="btn btn-ghost text-2xl text-white">HelloZed</a>
+    </div>
+    <div class="flex-none">
+      <button class="btn btn-square btn-ghost">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="inline-block h-5 w-5 stroke-current">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Section: Clock + Todo -->
+  <section class="mt-5 flex justify-center gap-10 px-4 items-stretch">
+
+    <!-- Clock Section -->
+    <div class="grid grid-cols-2 gap-4 h-full w-auto">
+      <!-- Clock 1 -->
+      <div class="bg-white rounded-2xl shadow p-6 text-center h-full flex flex-col justify-center">
+        <h2 class="font-semibold mb-2 text-xl">Dhaka</h2>
+        <div class="text-3xl font-mono" id="clock-dhaka">--:--:--</div>
+      </div>
+
+      <!-- Clock 2 -->
+      <div class="bg-white rounded-2xl shadow p-6 text-center h-full flex flex-col justify-center">
+        <h2 class="font-semibold mb-2 text-xl">New York</h2>
+        <div class="text-3xl font-mono" id="clock-ny">--:--:--</div>
+      </div>
+
+      <!-- Clock 3 -->
+      <div class="bg-white rounded-2xl shadow p-6 text-center h-full flex flex-col justify-center">
+        <h2 class="font-semibold mb-2 text-xl">London</h2>
+        <div class="text-3xl font-mono" id="clock-london">--:--:--</div>
+      </div>
+
+      <!-- Clock 4 -->
+      <div class="bg-white rounded-2xl shadow p-6 text-center h-full flex flex-col justify-center">
+        <h2 class="font-semibold mb-2 text-xl">Tokyo</h2>
+        <div class="text-3xl font-mono" id="clock-tokyo">--:--:--</div>
+      </div>
+    </div>
+
+    <!-- Todo Section -->
+    <div class="bg-white rounded shadow p-6 flex flex-col w-96">
+      <div class="flex justify-between items-center mb-4">
+        <h1 class="font-bold text-3xl">Tasks</h1>
+        <button class="btn bg-green-700 p-2 text-white font-bold" onclick="my_modal_1.showModal()">Add New Task</button>
+      </div>
+
+      <!-- Modal -->
+      <dialog id="my_modal_1" class="modal">
+        <div class="modal-box">
+          <h3 class="text-lg font-bold">Add Task</h3>
+          <div class="join flex flex-col gap-3 mt-3">
+            <input class="input w-full border-2 rounded-2xl px-2" id="task-name" placeholder="Task Name" />
+            <input class="input w-full border-2 rounded-2xl px-2" id="task-desc" placeholder="Short Description" />
+          </div>
+          <div class="modal-action flex justify-between mt-4">
+            <button class="btn bg-green-700 p-3 font-semibold text-white" id="save-task">Save</button>
+            <form method="dialog">
+              <button class="btn bg-green-700 p-3 font-semibold text-white">Close</button>
+            </form>
+          </div>
+        </div>
+      </dialog>
+
+      <!-- Task List -->
+      <div class="space-y-4 mt-6" id="task-list">
+        <!-- Example Todos -->
+        <div class="border border-gray-300 rounded bg-white shadow flex items-start">
+          <input type="radio" name="todo" class="m-4 mt-5">
+          <div class="flex-1">
+            <div class="flex justify-between items-center px-4 py-3">
+              <div class="font-semibold">Grocery Shopping</div>
+              <button onclick="toggleDropdown(this)" class="px-2 py-1 bg-gray-200 rounded hover:bg-gray-300 focus:outline-none">▼</button>
+            </div>
+            <div class="px-4 py-3 hidden">
+              Plan the weekly groceries and check for discounts.<br>
+              Don’t forget fresh fruits, vegetables, and dairy products.
+            </div>
+          </div>
+        </div>
+
+        <div class="border border-gray-300 rounded bg-white shadow flex items-start">
+          <input type="radio" name="todo" class="m-4 mt-5">
+          <div class="flex-1">
+            <div class="flex justify-between items-center px-4 py-3">
+              <div class="font-semibold">Workout Session</div>
+              <button onclick="toggleDropdown(this)" class="px-2 py-1 bg-gray-200 rounded hover:bg-gray-300 focus:outline-none">▼</button>
+            </div>
+            <div class="px-4 py-3 hidden">
+              Complete a 45-minute cardio and strength training routine.<br>
+              Track progress and update fitness goals after the session.
+            </div>
+          </div>
+        </div>
+
+        <div class="border border-gray-300 rounded bg-white shadow flex items-start">
+          <input type="radio" name="todo" class="m-4 mt-5">
+          <div class="flex-1">
+            <div class="flex justify-between items-center px-4 py-3">
+              <div class="font-semibold">Read Book</div>
+              <button onclick="toggleDropdown(this)" class="px-2 py-1 bg-gray-200 rounded hover:bg-gray-300 focus:outline-none">▼</button>
+            </div>
+            <div class="px-4 py-3 hidden">
+              Finish the next two chapters of the current novel.<br>
+              Take notes on key ideas and favorite quotes.
+            </div>
+          </div>
+        </div>
+
+        <div class="border border-gray-300 rounded bg-white shadow flex items-start">
+          <input type="radio" name="todo" class="m-4 mt-5">
+          <div class="flex-1">
+            <div class="flex justify-between items-center px-4 py-3">
+              <div class="font-semibold">Project Report</div>
+              <button onclick="toggleDropdown(this)" class="px-2 py-1 bg-gray-200 rounded hover:bg-gray-300 focus:outline-none">▼</button>
+            </div>
+            <div class="px-4 py-3 hidden">
+              Draft the report summary and organize supporting data.<br>
+              Review formatting and proofread for clarity before submission.
+            </div>
+          </div>
+        </div>
+
+        <div class="border border-gray-300 rounded bg-white shadow flex items-start">
+          <input type="radio" name="todo" class="m-4 mt-5">
+          <div class="flex-1">
+            <div class="flex justify-between items-center px-4 py-3">
+              <div class="font-semibold">Call Family</div>
+              <button onclick="toggleDropdown(this)" class="px-2 py-1 bg-gray-200 rounded hover:bg-gray-300 focus:outline-none">▼</button>
+            </div>
+            <div class="px-4 py-3 hidden">
+              Catch up with parents and siblings over the phone.<br>
+              Discuss upcoming plans and share important updates.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JavaScript -->
+  <script>
+  // Dropdown toggle
+  function toggleDropdown(btn) {
+    const content = btn.parentElement.nextElementSibling;
+    content.classList.toggle("hidden");
+  }
+
+  // Clock updates
+  const timezones = {
+    "clock-dhaka": "Asia/Dhaka",
+    "clock-ny": "America/New_York",
+    "clock-london": "Europe/London",
+    "clock-tokyo": "Asia/Tokyo"
+  };
+
+  function updateClocks() {
+    for (const id in timezones) {
+      fetch(`http://worldtimeapi.org/api/timezone/${timezones[id]}`)
+        .then(res => res.json())
+        .then(data => {
+          const date = new Date(data.datetime);
+          const h = String(date.getHours()).padStart(2, '0');
+          const m = String(date.getMinutes()).padStart(2, '0');
+          const s = String(date.getSeconds()).padStart(2, '0');
+          document.getElementById(id).textContent = `${h}:${m}:${s}`;
+        });
+    }
+  }
+
+  setInterval(updateClocks, 1000);
+
+  // Add new task to UI
+  const saveTaskBtn = document.getElementById("save-task");
+  const taskList = document.getElementById("task-list");
+
+  saveTaskBtn.addEventListener("click", () => {
+    const nameInput = document.getElementById("task-name");
+    const descInput = document.getElementById("task-desc");
+
+    const name = nameInput.value.trim();
+    const desc = descInput.value.trim();
+
+    if (name === "") return alert("Task Name cannot be empty!");
+
+    // Create task HTML
+    const taskDiv = document.createElement("div");
+    taskDiv.className = "border border-gray-300 rounded bg-white shadow flex items-start";
+
+    taskDiv.innerHTML = `
+      <input type="radio" name="todo" class="m-4 mt-5">
+      <div class="flex-1">
+        <div class="flex justify-between items-center px-4 py-3">
+          <div class="font-semibold">${name}</div>
+          <button onclick="toggleDropdown(this)" class="px-2 py-1 bg-gray-200 rounded hover:bg-gray-300 focus:outline-none">▼</button>
+        </div>
+        <div class="px-4 py-3 hidden">
+          ${desc.replace(/\n/g, "<br>")}
+        </div>
+      </div>
+    `;
+
+    // Append to task list
+    taskList.appendChild(taskDiv);
+
+    // Clear inputs
+    nameInput.value = "";
+    descInput.value = "";
+
+    // Close modal
+    document.getElementById("my_modal_1").close();
+  });
+</script>
+ 
+
+</body>
+</html>
